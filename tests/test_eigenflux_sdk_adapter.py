@@ -8,7 +8,7 @@ import time
 
 import pytest
 
-sdk = pytest.importorskip("eigenflux_sdk", reason="private binary wheel required")
+sdk = pytest.importorskip("eigenflux_sdk", reason="published SDK wheel required")
 
 from core import db as jarvis_db
 from plugins.eigenflux.sdk_adapter import JarvisInbox, read_context
