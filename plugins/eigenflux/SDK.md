@@ -1,7 +1,7 @@
 # Isolated SDK integration
 
 Opt-in acceptance adapter; the resident CLI plugin and heartbeat are unchanged.
-Install the published proprietary binary wheel in a dedicated virtualenv. Do not add the SDK
+Install the published SDK 0.1.5 wheel in a dedicated virtualenv. Do not add the SDK
 source, wheel, application credential or runtime data to this repository.
 
 ```sh
@@ -76,10 +76,24 @@ attachments, group conversations and external actions are outside this test.
 
 ## Presentation and installation
 
-Use the platform wheel from [SDK 0.1.2](https://github.com/phronesis-io/eigenflux-sdk-distribution/releases/tag/v0.1.2).
-Linux and macOS amd64/arm64 are supported; macOS requires 12 or later. Go source
-remains private. Python wrappers and launchers upgrade by reinstalling the wheel;
-`--auto-update` updates the signed Go core only.
+Use the platform wheel from [SDK 0.1.5](https://github.com/phronesis-io/eigenflux-signals/releases/tag/v0.1.5).
+See the [installation guide](https://github.com/phronesis-io/eigenflux-signals/blob/main/docs/installation.md)
+for platform-specific URLs and SHA256 hashes. Install it in the dedicated virtualenv.
+The SDK has Linux/macOS/Windows x64 and ARM64 packages; this Jarvis integration
+is exercised on macOS and Linux CI. Its Lark bridge uses POSIX file locks, so
+native Windows Jarvis integration is outside this acceptance scope.
+
+SDK source is public under its noncommercial license: noncommercial use is free;
+commercial use requires prior written authorization. Separately licensed examples
+and third-party terms remain unchanged. Hosted application activation is separate.
+
+When upgrading an existing instance, stop only its dedicated SDK services,
+install the new wheel and restart. Keep the same application credential, Agent ID,
+SDK state directory, Jarvis database, Lark binding and send receipts. Do not reset
+or copy an empty database over existing state. Old launchers pin the previous,
+now-private repository URL; replacing the Go core alone cannot migrate it.
+Python wrappers and launchers upgrade by reinstalling the wheel; `--auto-update`
+updates the signed Go core only, through the new repository's `sdk-stable` channel.
 
 The Lark bridge presents grounded source links, faithful Chinese summaries and
 specific owner relevance. Internal IDs and batch diagnostics stay private.
